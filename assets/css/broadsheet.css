@@ -1703,6 +1703,482 @@ a {
   letter-spacing: 0.12em;
 }
 
+.bed-hero {
+  position: relative;
+  min-height: 420px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.bed-hero .bed-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border: 0;
+  box-shadow: none;
+  margin: 0;
+}
+
+.bed-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 15, 15, 0.15) 0%,
+    rgba(15, 15, 15, 0.55) 50%,
+    #0f0f0f 100%
+  );
+  z-index: 2;
+}
+
+.bed-hero-top,
+.bed-hero-bottom {
+  position: relative;
+  z-index: 3;
+}
+
+.bed-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-top: 24px;
+}
+
+.bed-pick-stamp {
+  background: var(--acid);
+  color: var(--ink);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
+  transform: rotate(1.5deg);
+}
+
+.bed-hero-bottom {
+  padding-bottom: 32px;
+  margin-top: 190px;
+}
+
+.bed-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.bed-category {
+  background: var(--red);
+  color: var(--paper);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+}
+
+.bed-meta {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--acid);
+}
+
+.bed-location {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(244, 239, 230, 0.74);
+}
+
+.bed-h1 {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 0.9;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--paper);
+  margin: 0;
+  max-width: 860px;
+}
+
+.bed-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 56px;
+}
+
+.bed-body {
+  min-width: 0;
+}
+
+.bed-lede {
+  font-family: "Source Serif 4", serif;
+  font-size: 20px;
+  line-height: 1.6;
+  margin: 0 0 32px;
+  padding-bottom: 28px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.bed-lede::first-letter {
+  font-family: "Playfair Display", serif;
+  font-size: 62px;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--red);
+  float: left;
+  line-height: 0.82;
+  margin-right: 10px;
+  margin-top: 4px;
+}
+
+.bed-body-h {
+  font-family: "Playfair Display", serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  margin: 28px 0 10px;
+}
+
+.bed-body-p {
+  font-family: "Source Serif 4", serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: #2a2520;
+  margin: 0 0 16px;
+}
+
+.bed-note {
+  border: 2px solid var(--ink);
+  border-left: 6px solid var(--acid);
+  background: var(--soft);
+  padding: 12px 16px;
+  margin: 4px 0 20px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.bed-lineup {
+  border: 2.5px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  margin: 0 0 36px;
+  overflow: hidden;
+}
+
+.bed-lineup-hd {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.bed-lineup-hd .t {
+  font-family: "Playfair Display", serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 22px;
+}
+
+.bed-lineup-hd .t em {
+  color: var(--acid);
+}
+
+.bed-lineup-hd .s {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acid);
+}
+
+.bed-lineup-row {
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bed-lineup-row:last-child {
+  border-bottom: 0;
+}
+
+.bed-lineup-row .n {
+  width: 22px;
+  flex-shrink: 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.bed-lineup-row .a {
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.bed-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.bed-tag {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.bed-related-hd {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.bed-related-hd h2 {
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-size: 36px;
+  line-height: 0.95;
+  font-weight: 900;
+  font-style: italic;
+}
+
+.bed-related-hd h2 em {
+  color: var(--red);
+}
+
+.bed-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.bed-related-card {
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.1s, box-shadow 0.1s;
+  background: var(--paper);
+}
+
+.bed-related-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.bed-related-img {
+  height: 110px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.bed-related-body {
+  padding: 10px 12px;
+}
+
+.bed-related-pick {
+  display: inline-block;
+  background: var(--acid);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  margin-bottom: 5px;
+}
+
+.bed-related-meta {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.bed-related-card h3 {
+  margin: 4px 0;
+  font-family: "Playfair Display", serif;
+  font-size: 16px;
+  line-height: 1.1;
+}
+
+.bed-related-sub {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.bed-side {
+  position: relative;
+}
+
+.bed-keybox {
+  border: 3px solid var(--ink);
+  box-shadow: 7px 7px 0 var(--ink);
+  margin-bottom: 20px;
+  position: sticky;
+  top: 120px;
+}
+
+.bed-keybox .hd {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 18px;
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.bed-keybox .hd em {
+  color: var(--acid);
+}
+
+.bed-keybox .body {
+  padding: 0;
+  background: var(--paper);
+}
+
+.bed-keyrow {
+  padding: 11px 16px;
+}
+
+.bed-kt {
+  font-size: 9px;
+  margin-bottom: 3px;
+}
+
+.bed-kv {
+  font-family: "Source Serif 4", serif;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 400;
+}
+
+.bed-cta-wrap {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--paper);
+}
+
+.bed-cta {
+  margin-top: 0;
+  padding: 12px 16px;
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+
+.bed-cta.is-free {
+  background: var(--red);
+  color: var(--paper);
+}
+
+.bed-cta.alt {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.bed-cta.static {
+  cursor: default;
+}
+
+.bed-venue-link {
+  display: block;
+  text-align: center;
+  background: transparent;
+  color: var(--muted);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 8px 12px;
+  border: 1.5px solid var(--muted);
+}
+
+.bed-calendar {
+  border: 2px solid var(--ink);
+  background: var(--soft);
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bed-calendar .icon {
+  background: var(--ink);
+  color: var(--acid);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 20px;
+  padding: 8px 10px;
+  line-height: 1;
+}
+
+.bed-calendar .l {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.bed-calendar .v {
+  font-family: "Playfair Display", serif;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.bed-correction {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.5;
+  border-top: 1px dashed var(--muted);
+  padding-top: 12px;
+}
+
+.bed-correction a {
+  color: var(--red);
+  text-decoration: underline;
+}
+
 /* Latest v4 responsive update from package */
 @container v4 (max-width: 720px) {
   .v4-mast {
@@ -1836,6 +2312,31 @@ a {
   .bsub-rule {
     border-right: 0;
     border-bottom: 1px solid var(--ink);
+  }
+
+  .bed-hero {
+    min-height: 300px;
+  }
+
+  .bed-hero-top {
+    padding-top: 18px;
+  }
+
+  .bed-hero-bottom {
+    margin-top: 120px;
+    padding-bottom: 24px;
+  }
+
+  .bed-h1 {
+    font-size: clamp(32px, 8vw, 56px);
+  }
+
+  .bed-related-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bed-keybox {
+    position: static;
   }
 }
 
