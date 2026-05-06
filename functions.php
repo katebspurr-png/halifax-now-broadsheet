@@ -601,3 +601,217 @@ function hfx_get_events_payload($limit = 100) {
 function hfx_qs($key) {
 	return isset($_GET[ $key ]) ? sanitize_text_field(wp_unslash($_GET[ $key ])) : '';
 }
+
+/**
+ * Parse detail body blocks from post meta or content fallback.
+ *
+ * @param int $post_id Post ID.
+ * @return array<int, array<string, string>>
+ */
+function hfx_event_detail_body_blocks( $post_id ) {
+	$post_id = (int) $post_id;
+	$raw     = hfx_get_event_field( $post_id, 'hfx_detail_body' );
+	$blocks  = array();
+
+	if ( is_string( $raw ) && '' !== trim( $raw ) ) {
+		$decoded = json_decode( $raw, true );
+		if ( is_array( $decoded ) ) {
+			$raw = $decoded;
+		}
+	}
+
+	if ( is_array( $raw ) ) {
+		foreach ( $raw as $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;
+			}
+			$kind = isset( $row['kind'] ) ? strtolower( trim( (string) $row['kind'] ) ) : 'p';
+			$text = isset( $row['text'] ) ? trim( wp_strip_all_tags( (string) $row['text'] ) ) : '';
+			if ( '' === $text || ! in_array( $kind, array( 'h', 'p', 'note' ), true ) ) {
+				continue;
+			}
+			$blocks[] = array(
+				'kind' => $kind,
+				'text' => $text,
+			);
+		}
+	}
+
+	if ( ! empty( $blocks ) ) {
+		return $blocks;
+	}
+
+	$content = (string) get_post_field( 'post_content', $post_id );
+	$paras   = preg_split( '/\r\n\r\n|\n\n/', wp_strip_all_tags( $content ) );
+	if ( ! is_array( $paras ) ) {
+		$paras = array();
+	}
+	$paras = array_values( array_filter( array_map( 'trim', $paras ) ) );
+	$paras = array_slice( $paras, 0, 4 );
+	foreach ( $paras as $p ) {
+		$blocks[] = array(
+			'kind' => 'p',
+			'text' => $p,
+		);
+	}
+
+	if ( empty( $blocks ) ) {
+		$blurb = (string) hfx_get_event_field( $post_id, 'hfx_editor_blurb' );
+		if ( '' !== trim( $blurb ) ) {
+			$blocks[] = array(
+				'kind' => 'p',
+				'text' => trim( wp_strip_all_tags( $blurb ) ),
+			);
+		}
+	}
+
+	return $blocks;
+}
+
+/**
+ * Get robust event detail payload for single-event template.
+ *
+ * @param int $post_id Post ID.
+ * @return array<string, mixed>
+ */
+function hfx_event_detail_payload( $post_id ) {
+	$post_id = (int) $post_id;
+	$event   = hfx_event_to_payload( $post_id );
+
+	$venue_address = trim( (string) $event['address'] );
+	$venue_city    = trim( (string) get_post_meta( $post_id, '_EventVenueCity', true ) );
+	if ( '' !== $venue_city && false === stripos( $venue_address, $venue_city ) ) {
+		$venue_address = trim( $venue_address . ', ' . $venue_city );
+	}
+	if ( '' === $venue_address ) {
+		$venue_address = trim( (string) $event['venue'] );
+	}
+
+	$venue_url = '';
+	$venue_id  = (int) get_post_meta( $post_id, '_EventVenueID', true );
+	if ( function_exists( 'tribe_get_venue_website_url' ) ) {
+		$venue_url = (string) tribe_get_venue_website_url( $post_id );
+	}
+	if ( '' === $venue_url && $venue_id > 0 ) {
+		$venue_url = (string) get_post_meta( $venue_id, '_VenueURL', true );
+	}
+
+	$lineup_raw = hfx_get_event_field( $post_id, 'hfx_lineup' );
+	$lineup     = array();
+	if ( is_array( $lineup_raw ) ) {
+		foreach ( $lineup_raw as $act ) {
+			$txt = trim( wp_strip_all_tags( (string) $act ) );
+			if ( '' !== $txt ) {
+				$lineup[] = $txt;
+			}
+		}
+	} elseif ( is_string( $lineup_raw ) && '' !== trim( $lineup_raw ) ) {
+		$parts = preg_split( '/,|\r\n|\n/', $lineup_raw );
+		if ( is_array( $parts ) ) {
+			foreach ( $parts as $act ) {
+				$txt = trim( wp_strip_all_tags( (string) $act ) );
+				if ( '' !== $txt ) {
+					$lineup[] = $txt;
+				}
+			}
+		}
+	}
+	$lineup = array_values( array_unique( $lineup ) );
+
+	$tags_raw = wp_get_post_terms( $post_id, 'post_tag', array( 'fields' => 'names' ) );
+	$tags     = is_array( $tags_raw ) ? array_values( array_filter( array_map( 'strval', $tags_raw ) ) ) : array();
+
+	$age = trim( (string) hfx_get_event_field( $post_id, 'hfx_age_restriction' ) );
+	if ( '' === $age ) {
+		$age = trim( (string) get_post_meta( $post_id, '_hfx_age_restriction', true ) );
+	}
+	if ( '' === $age ) {
+		$age = __( 'All ages', 'halifax-now-broadsheet' );
+	}
+
+	$accessibility = trim( (string) hfx_get_event_field( $post_id, 'hfx_accessibility' ) );
+	if ( '' === $accessibility ) {
+		$accessibility = trim( (string) get_post_meta( $post_id, '_hfx_accessibility', true ) );
+	}
+
+	$duration = trim( (string) hfx_get_event_field( $post_id, 'hfx_duration' ) );
+	if ( '' === $duration ) {
+		$duration = trim( (string) get_post_meta( $post_id, '_hfx_duration', true ) );
+	}
+
+	$lede = trim( (string) hfx_get_event_field( $post_id, 'hfx_full_blurb' ) );
+	if ( '' === $lede ) {
+		$lede = trim( (string) hfx_get_event_field( $post_id, 'hfx_editor_blurb' ) );
+	}
+	if ( '' === $lede ) {
+		$lede = trim( (string) $event['blurb'] );
+	}
+
+	$event['fullBlurb']     = $lede;
+	$event['bodyBlocks']    = hfx_event_detail_body_blocks( $post_id );
+	$event['lineup']        = $lineup;
+	$event['tags']          = $tags;
+	$event['venueAddress']  = $venue_address;
+	$event['venueUrl']      = esc_url_raw( $venue_url ) ? $venue_url : '';
+	$event['accessibility'] = $accessibility;
+	$event['age']           = $age;
+	$event['duration']      = $duration;
+
+	return $event;
+}
+
+/**
+ * Related events list for event detail footer.
+ *
+ * @param int $post_id Post ID.
+ * @param int $limit   Max count.
+ * @return array<int, array<string, mixed>>
+ */
+function hfx_get_related_events_payload( $post_id, $limit = 3 ) {
+	$post_id = (int) $post_id;
+	$limit   = max( 1, (int) $limit );
+
+	$post_type = get_post_type( $post_id );
+	if ( ! $post_type ) {
+		$post_type = 'post';
+	}
+
+	$term_ids = wp_get_post_terms( $post_id, 'tribe_events_cat', array( 'fields' => 'ids' ) );
+	$tax      = 'tribe_events_cat';
+	if ( ! is_array( $term_ids ) || empty( $term_ids ) ) {
+		$term_ids = wp_get_post_terms( $post_id, 'category', array( 'fields' => 'ids' ) );
+		$tax      = 'category';
+	}
+
+	$args = array(
+		'post_type'           => $post_type,
+		'post_status'         => 'publish',
+		'posts_per_page'      => $limit,
+		'post__not_in'        => array( $post_id ),
+		'ignore_sticky_posts' => true,
+		'orderby'             => 'date',
+		'order'               => 'DESC',
+	);
+
+	if ( is_array( $term_ids ) && ! empty( $term_ids ) ) {
+		$args['tax_query'] = array(
+			array(
+				'taxonomy' => $tax,
+				'field'    => 'term_id',
+				'terms'    => array_slice( array_map( 'intval', $term_ids ), 0, 2 ),
+			),
+		);
+	}
+
+	$query = get_posts( $args );
+	if ( ! is_array( $query ) || empty( $query ) ) {
+		return array();
+	}
+
+	$related = array();
+	foreach ( $query as $post ) {
+		$related[] = hfx_event_to_payload( $post->ID );
+	}
+
+	return $related;
+}
